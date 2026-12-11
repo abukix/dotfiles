@@ -2,9 +2,16 @@
 {{- $name := promptStringOnce . "name" "Git name" "JC Abucay" -}}
 {{- $email := promptStringOnce . "email" "Git email" "289777943+abukix@users.noreply.github.com" -}}
 
+{{- /* Each OS keeps its default shell: Linux asks (bash by default), macOS uses zsh. */ -}}
+{{- $shell := "zsh" -}}
+{{- if eq .chezmoi.os "linux" -}}
+{{-   $shell = promptChoiceOnce . "shell" "Login shell" (list "bash" "zsh") "bash" -}}
+{{- end -}}
+
 # Remember where this repo lives, so `chezmoi apply` works even when install.sh ran from a clone.
 sourceDir = {{ .chezmoi.workingTree | quote }}
 
 [data]
     name = {{ $name | quote }}
     email = {{ $email | quote }}
+    shell = {{ $shell | quote }}

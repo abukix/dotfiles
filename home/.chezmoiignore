@@ -1,0 +1,7 @@
+{{- /* Files listed here are not written to $HOME. */ -}}
+{{- if ne .chezmoi.os "linux" }}
+.bashrc
+{{- end }}
+{{- if ne .shell "zsh" }}
+.zshrc
+{{- end }}

@@ -1,0 +1,28 @@
+# Managed by chezmoi: edit with `chezmoi edit ~/.bashrc`.
+# Machine-only settings (work paths, secrets loaders) go in ~/.bashrc.local.
+
+# Only for interactive shells
+case $- in
+  *i*) ;;
+  *) return ;;
+esac
+
+# History
+HISTFILE=~/.bash_history
+HISTSIZE=50000
+HISTFILESIZE=50000
+HISTCONTROL=ignoreboth:erasedups
+shopt -s histappend checkwinsize globstar
+
+# PATH
+case ":$PATH:" in
+  *":$HOME/.local/bin:"*) ;;
+  *) PATH="$HOME/.local/bin:$PATH" ;;
+esac
+
+# Completion
+[ -f /usr/share/bash-completion/bash_completion ] && . /usr/share/bash-completion/bash_completion
+
+{{ template "shell-common.sh" "bash" }}
+
+[ -f ~/.bashrc.local ] && . ~/.bashrc.local

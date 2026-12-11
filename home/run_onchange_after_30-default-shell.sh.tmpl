@@ -1,0 +1,11 @@
+#!/bin/bash
+# Sets the login shell to the one chosen at install ({{ .shell }}).
+# Re-runs if that choice changes.
+set -euo pipefail
+
+if [ -n "${CI:-}" ]; then exit 0; fi
+target="$(command -v {{ .shell }})"
+if [ "$(basename "${SHELL:-}")" != "{{ .shell }}" ]; then
+  echo "Changing login shell to $target (asks for your password)."
+  chsh -s "$target"
+fi

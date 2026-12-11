@@ -11,7 +11,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        include:
+          - os: ubuntu-latest
+            shell: bash
+          - os: ubuntu-latest
+            shell: zsh
+          - os: macos-latest
+            shell: zsh
+    name: apply (${{ matrix.os }}, ${{ matrix.shell }})
     runs-on: ${{ matrix.os }}
     env:
       # mise downloads from GitHub; unauthenticated requests hit the shared runner's rate limit.
@@ -19,15 +26,20 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Apply dotfiles from scratch
-        run: ./install.sh --promptDefaults
+        run: |
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            ./install.sh --promptDefaults --promptChoice "Login shell=${{ matrix.shell }}"
+          else
+            ./install.sh --promptDefaults
+          fi
       - name: Re-apply (must be safe to re-run)
         run: ~/.local/bin/chezmoi apply
-      - name: Check tools
-        shell: zsh -il {0}
+      - name: Check the chosen shell's config
+        shell: ${{ matrix.shell }} -il {0}
         run: |
           git config user.email
+          type ll
           starship --version
           mise --version
-          mise ls
-          mise exec -- node --version
-          mise exec -- kubectl version --client
+          node --version
+          kubectl version --client
