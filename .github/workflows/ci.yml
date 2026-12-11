@@ -35,11 +35,14 @@ jobs:
       - name: Re-apply (must be safe to re-run)
         run: ~/.local/bin/chezmoi apply
       - name: Check the chosen shell's config
-        shell: ${{ matrix.shell }} -il {0}
+        # An interactive shell reads ~/.bashrc or ~/.zshrc, like opening a terminal.
         run: |
-          git config user.email
-          type ll
-          starship --version
-          mise --version
-          node --version
-          kubectl version --client
+          ${{ matrix.shell }} -i -c '
+            set -e
+            git config user.email
+            type ll
+            starship --version
+            mise --version
+            node --version
+            kubectl version --client
+          '
