@@ -1,0 +1,11 @@
+# Managed by chezmoi.
+add_newline = false
+
+# Off by default in starship. Showing the current cluster and cloud
+# profile helps avoid running a command against the wrong one.
+[kubernetes]
+disabled = false
+format = '[⎈ $context(/$namespace)]($style) '
+
+[aws]
+format = '[$symbol($profile )(\($region\) )]($style)'

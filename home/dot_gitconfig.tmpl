@@ -1,0 +1,44 @@
+# Managed by chezmoi. Machine-only settings go in ~/.gitconfig.local.
+[user]
+	name = {{ .name }}
+	email = {{ .email }}
+{{- $pubkey := joinPath .chezmoi.homeDir ".ssh/id_ed25519.pub" }}
+{{- if stat $pubkey }}
+	signingkey = {{ $pubkey }}
+[commit]
+	gpgsign = true
+[tag]
+	gpgsign = true
+[gpg]
+	format = ssh
+{{- $signers := joinPath .chezmoi.homeDir ".ssh/allowed_signers" }}
+{{- if stat $signers }}
+[gpg "ssh"]
+	allowedSignersFile = {{ $signers }}
+{{- end }}
+{{- end }}
+[init]
+	defaultBranch = main
+[core]
+	editor = nvim
+	autocrlf = input
+[pull]
+	rebase = true
+[push]
+	autoSetupRemote = true
+[fetch]
+	prune = true
+[rebase]
+	autoStash = true
+[rerere]
+	enabled = true
+[diff]
+	algorithm = histogram
+[merge]
+	conflictstyle = zdiff3
+[branch]
+	sort = -committerdate
+[commit]
+	verbose = true
+[include]
+	path = ~/.gitconfig.local

@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  apply:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply dotfiles from scratch
+        run: ./install.sh --promptDefaults
+      - name: Re-apply (must be safe to re-run)
+        run: ~/.local/bin/chezmoi apply
+      - name: Check tools
+        shell: zsh -il {0}
+        run: |
+          git config user.email
+          starship --version
+          mise --version
+          mise ls
+          mise exec -- node --version
+          mise exec -- kubectl version --client

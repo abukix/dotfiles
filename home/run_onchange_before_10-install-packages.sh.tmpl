@@ -1,0 +1,44 @@
+#!/bin/bash
+# Installs system packages. chezmoi re-runs this whenever this file changes.
+set -euo pipefail
+
+{{ if eq .chezmoi.os "linux" -}}
+if ! command -v apt-get >/dev/null 2>&1; then
+  echo "Only Debian/Ubuntu (apt) is supported on Linux. Skipping packages." >&2
+  exit 0
+fi
+sudo apt-get update
+sudo apt-get install -y \
+  build-essential curl git unzip zsh tmux neovim \
+  fzf ripgrep fd-find bat eza zoxide jq
+
+mkdir -p "$HOME/.local/bin"
+if ! command -v starship >/dev/null 2>&1; then
+  curl -fsSL https://starship.rs/install.sh | sh -s -- --yes --bin-dir "$HOME/.local/bin"
+fi
+if ! command -v mise >/dev/null 2>&1 && [ ! -x "$HOME/.local/bin/mise" ]; then
+  curl -fsSL https://mise.run | sh
+fi
+
+{{ else if eq .chezmoi.os "darwin" -}}
+if ! command -v brew >/dev/null 2>&1; then
+  NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+fi
+eval "$(/opt/homebrew/bin/brew shellenv 2>/dev/null || /usr/local/bin/brew shellenv)"
+
+brew bundle --file=- <<'EOF'
+brew "git"
+brew "zsh"
+brew "tmux"
+brew "neovim"
+brew "fzf"
+brew "ripgrep"
+brew "fd"
+brew "bat"
+brew "eza"
+brew "zoxide"
+brew "jq"
+brew "starship"
+brew "mise"
+EOF
+{{ end -}}

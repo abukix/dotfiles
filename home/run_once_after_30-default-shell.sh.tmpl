@@ -1,0 +1,10 @@
+#!/bin/bash
+# Makes zsh the login shell. Runs once per machine.
+set -euo pipefail
+
+if [ -n "${CI:-}" ]; then exit 0; fi
+zsh_path="$(command -v zsh)"
+if [ "$(basename "${SHELL:-}")" != "zsh" ]; then
+  echo "Changing login shell to $zsh_path (asks for your password)."
+  chsh -s "$zsh_path"
+fi
