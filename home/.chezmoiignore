@@ -1,5 +1,5 @@
-{{- /* Files listed here are not written to $HOME. */ -}}
-{{- if ne .chezmoi.os "linux" }}
+{{- /* Files listed here are not written to $HOME. Only the chosen shell's config is installed. */ -}}
+{{- if ne .shell "bash" }}
 .bashrc
 {{- end }}
 {{- if ne .shell "zsh" }}

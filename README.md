@@ -13,7 +13,7 @@ sh -c "$(curl -fsLS https://raw.githubusercontent.com/abukix/dotfiles/main/insta
 This installs chezmoi and asks a few questions once per machine:
 
 - Git name and email (use a work email on a work machine).
-- On Linux only: login shell, `bash` (default) or `zsh`. macOS always uses zsh, its default.
+- On Linux only: login shell, `bash` (default) or `zsh`. Only the chosen shell's config is installed. macOS always uses zsh, its default.
 
 Then it:
 
@@ -31,7 +31,7 @@ Every step is safe to re-run.
 | Path | What it sets up |
 |---|---|
 | `home/.chezmoitemplates/shell-common.sh` | Shared by bash and zsh: mise, starship, zoxide, fzf, aliases |
-| `home/dot_bashrc.tmpl` | bash (Linux only): history, completion, then the shared part |
+| `home/dot_bashrc.tmpl` | bash (Linux, when chosen): history, completion, then the shared part |
 | `home/dot_zshrc.tmpl` | zsh (macOS, or Linux when chosen): history, completion, then the shared part |
 | `home/dot_gitconfig.tmpl` | git, with SSH commit signing when `~/.ssh/id_ed25519.pub` exists |
 | `home/dot_tmux.conf` | tmux |
@@ -42,7 +42,7 @@ Every step is safe to re-run.
 ## Day to day
 
 ```sh
-chezmoi edit ~/.zshrc      # edit the source, not the live file
+chezmoi edit ~/.bashrc     # or ~/.zshrc; edits the source, not the live file
 chezmoi diff               # preview changes
 chezmoi apply              # apply them
 chezmoi update             # pull from GitHub and apply
